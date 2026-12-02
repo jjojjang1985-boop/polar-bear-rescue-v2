@@ -116,14 +116,15 @@ export interface FirebaseLeaderboardItem {
  * Subscribe to real-time leaderboard entries from Firestore
  */
 export function subscribeToLeaderboard(
+  room: string,
   onData: (items: FirebaseLeaderboardItem[]) => void,
   onError?: (err: Error) => void
 ): () => void {
-  const q = query(
-    collection(db, 'leaderboard'),
-    orderBy('score', 'desc'),
-    limit(50)
-  );
+  // 반 코드가 있으면 그 반 기록만, 없으면 반 코드 없는 기록만 보여 준다.
+  // (반 기록은 따로 색인을 만들지 않도록 받아 와서 점수순으로 정렬한다)
+  const q = room
+    ? query(collection(db, 'leaderboard'), where('room', '==', room), limit(300))
+    : query(collection(db, 'leaderboard'), orderBy('score', 'desc'), limit(150));
 
   return onSnapshot(
     q,
@@ -131,6 +132,7 @@ export function subscribeToLeaderboard(
       const results: FirebaseLeaderboardItem[] = [];
       snapshot.forEach(docSnap => {
         const data = docSnap.data();
+        if (!room && data.room) return;
         let dateStr = '';
         if (data.createdAt && typeof data.createdAt.toDate === 'function') {
           const d: Date = data.createdAt.toDate();
@@ -150,7 +152,8 @@ export function subscribeToLeaderboard(
           dateStr,
         });
       });
-      onData(results);
+      results.sort((a, b) => b.score - a.score);
+      onData(results.slice(0, 50));
     },
     error => {
       try {
@@ -173,6 +176,7 @@ export async function saveScoreToFirestore(entry: {
   score: number;
   stars: number;
   avatar: 'a' | 'b' | 'c' | 'd';
+  room?: string;
 }): Promise<string> {
   // Defensive input sanitization
   const cleanName = (entry.name || '북극레인저').trim().slice(0, 20);
@@ -192,6 +196,7 @@ export async function saveScoreToFirestore(entry: {
       score: cleanScore,
       stars: cleanStars,
       avatar: cleanAvatar,
+      ...(entry.room ? { room: entry.room.trim().slice(0, 20) } : {}),
       createdAt: serverTimestamp(),
     });
     return docId;
@@ -227,11 +232,16 @@ export async function logOut(): Promise<void> {
 export { onAuthStateChanged };
 
 /** 명예의 전당에 같은 이름이 이미 있는지 확인한다 (연결이 안 되면 false). */
-export async function nameExistsOnline(name: string, timeoutMs = 3000): Promise<boolean> {
+export async function nameExistsOnline(name: string, room = '', timeoutMs = 3000): Promise<boolean> {
   try {
-    const q = query(collection(db, 'leaderboard'), where('name', '==', name), limit(1));
+    const q = room
+      ? query(collection(db, 'leaderboard'), where('name', '==', name), where('room', '==', room), limit(1))
+      : query(collection(db, 'leaderboard'), where('name', '==', name), limit(20));
     const timer = new Promise<boolean>(res => setTimeout(() => res(false), timeoutMs));
-    return await Promise.race([getDocs(q).then(snap => !snap.empty), timer]);
+    return await Promise.race([
+      getDocs(q).then(snap => (room ? !snap.empty : snap.docs.some(d => !d.data().room))),
+      timer
+    ]);
   } catch {
     return false;
   }

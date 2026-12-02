@@ -20,7 +20,8 @@ service cloud.firestore {
 
     function isValidLeaderboard(data) {
       return data.keys().hasAll(['name', 'code', 'score', 'stars', 'avatar', 'createdAt']) &&
-        data.keys().hasOnly(['name', 'code', 'score', 'stars', 'avatar', 'createdAt']) &&
+        data.keys().hasOnly(['name', 'code', 'score', 'stars', 'avatar', 'createdAt', 'room']) &&
+        (!('room' in data) || (data.room is string && data.room.size() >= 1 && data.room.size() <= 20)) &&
         data.name is string && data.name.size() >= 1 && data.name.size() <= 20 &&
         data.code is string && data.code.size() >= 1 && data.code.size() <= 20 &&
         data.score is int && data.score >= 0 && data.score <= 100000 &&

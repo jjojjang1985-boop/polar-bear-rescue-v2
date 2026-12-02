@@ -108,7 +108,7 @@ export function MissionGlacier({
       />
 
       <p className="text-xs text-stone-600 mb-4">
-        미국 글레이셔 국립 공원처럼 같은 장소의 1910년과 2021년 모습을 그림으로 나타냈어요 (교과서 93쪽).
+        미국 글레이셔 국립 공원처럼 같은 장소의 1910년과 2021년 모습을 그림으로 나타냈어요.
       </p>
 
       <div className="flex justify-center">

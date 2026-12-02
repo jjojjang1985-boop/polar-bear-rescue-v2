@@ -10,6 +10,7 @@ import {
   saveScoreToFirestore,
   deleteScoreFromFirestore
 } from './firebase';
+import { BOARD_KEY, ROOM } from './room';
 import { sfx, cue, setSoundEnabled, isSoundEnabled, getAudioContext, startMusic, stopMusic, unlockMusic } from './audio';
 import confetti from 'canvas-confetti';
 import { SceneFx, type SceneFxName, type SceneFxState } from './components/SceneFx';
@@ -57,7 +58,7 @@ import { SKILLS, STAGE_PICKS } from './skills';
 import { QuizComponent } from './components/missions/QuizComponent';
 
 const SAVE_KEY = 'pbr-save-v1';
-const BOARD_KEY = 'pbr-board-v1';
+// 이 기기 기록 저장 이름은 반 코드마다 다르다 (room.ts)
 const MAX_BLOCKS = 12;
 
 interface Sparkle {
@@ -203,6 +204,7 @@ export default function App() {
       setCurrentUser(user);
     });
     const unsubLeaderboard = subscribeToLeaderboard(
+      ROOM,
       items => {
         const entries: LeaderboardEntry[] = items.map(item => ({
           id: item.id,
@@ -463,7 +465,8 @@ export default function App() {
         code: entryCode,
         score: currentTotalScore,
         stars: starTotal,
-        avatar: entryAvatar
+        avatar: entryAvatar,
+        room: ROOM
       }), timeout]);
       triggerToast('🌟 실시간 명예의 전당에 등록되었습니다!');
       return { rank, online: true };

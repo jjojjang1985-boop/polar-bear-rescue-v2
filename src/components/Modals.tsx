@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ROOM, cleanRoom, roomLink } from '../room';
 import type { LeaderboardEntry } from '../types';
 import { GEAR_INFO } from '../stagesData';
 import { AVATAR_FACES, BADGE_IMAGE } from '../assets';
@@ -292,7 +293,7 @@ export function LeaderboardModal({
           <div className="flex items-center gap-2">
             <span className="text-2xl">🏆</span>
             <h2 className="!mb-0 text-xl sm:text-2xl font-display text-amber-950">
-              지구레인저 명예의 전당
+              {ROOM ? `${ROOM} 명예의 전당` : '지구레인저 명예의 전당'}
             </h2>
           </div>
           <div className="flex items-center gap-1.5 bg-emerald-100 text-emerald-900 border border-emerald-400 px-2.5 py-1 rounded-full text-xs font-bold">
@@ -373,6 +374,8 @@ export function LeaderboardModal({
             )}
           </div>
         </div>
+
+        <RoomLinkMaker />
 
         {/* Loading Spinner */}
         {isLoading && activeTab === 'live' && entries.length === 0 ? (
@@ -495,6 +498,64 @@ export function LeaderboardModal({
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+/** 선생님용: 반 코드를 넣어 우리 반 전용 링크 만들기 */
+function RoomLinkMaker() {
+  const [open, setOpen] = useState(false);
+  const [room, setRoom] = useState(ROOM);
+  const [copied, setCopied] = useState(false);
+  const link = roomLink(room);
+  const r = cleanRoom(room);
+  return (
+    <div className="room-maker mb-3">
+      <button type="button" className="room-maker-toggle" onClick={() => setOpen(o => !o)}>
+        🔗 선생님용: 우리 반 전용 링크 만들기 {open ? '▲' : '▼'}
+      </button>
+      {open && (
+        <div className="room-maker-body">
+          <p>
+            반 코드를 넣어 링크를 나눠 주면, 그 링크로 들어온 학생은 <b>그 반 명예의 전당</b>에만 기록돼요.
+            <br />
+            <span className="text-stone-500">예: 해솔초4-2, 3반, 김선생님반 (20자까지)</span>
+          </p>
+          <div className="flex gap-2 flex-wrap">
+            <input
+              className="room-input"
+              value={room}
+              maxLength={20}
+              placeholder="반 코드 (예: 해솔초4-2)"
+              onChange={e => {
+                setRoom(e.target.value);
+                setCopied(false);
+              }}
+            />
+            <button
+              type="button"
+              className="room-copy"
+              disabled={!r}
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(link);
+                  setCopied(true);
+                } catch {
+                  window.prompt('아래 링크를 복사하세요', link);
+                }
+              }}
+            >
+              {copied ? '✅ 복사됨' : '📋 링크 복사'}
+            </button>
+          </div>
+          {r && <code className="room-link">{link}</code>}
+          {ROOM && (
+            <p className="text-stone-500 mt-1">
+              지금 이 기기는 <b>{ROOM}</b> 반으로 들어와 있어요.
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 }

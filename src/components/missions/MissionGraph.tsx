@@ -121,7 +121,7 @@ export function MissionGraph({
         })}
       </svg>
       <p className="text-xs text-stone-600 mb-3">
-        우리나라 폭염 일수(연평균, 일) · 자료: 기상청 기상자료개방포털(교과서 89쪽)
+        우리나라 폭염 일수(연평균, 일) · 자료: 기상청 기상자료개방포털
       </p>
 
       <div className="mt-2">

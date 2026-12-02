@@ -1,4 +1,5 @@
 import React from 'react';
+import { ROOM } from '../room';
 import { getAudioContext, sfx } from '../audio';
 import { TITLE_IMAGE } from '../assets';
 
@@ -54,6 +55,7 @@ export function TitleScreen({
           <span className="block">빙하를 지켜라!</span>
         </h1>
         <div className="pill">4학년 과학 · 기후변화와 우리 생활</div>
+        {ROOM && <div className="room-pill">🏫 {ROOM}</div>}
 
         <div className="title-actions">
           {hasSave ? (

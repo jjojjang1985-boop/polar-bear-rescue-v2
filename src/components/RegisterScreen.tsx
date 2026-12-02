@@ -3,6 +3,7 @@ import type { AvatarType } from '../types';
 import { sfx } from '../audio';
 import { AVATAR_FACES, SCENE_IMAGES } from '../assets';
 import { nameExistsOnline } from '../firebase';
+import { BOARD_KEY, ROOM } from '../room';
 
 interface RegisterScreenProps {
   onRegister: (name: string, code: string, avatar: AvatarType) => void;
@@ -39,12 +40,12 @@ export function RegisterScreen({ onRegister }: RegisterScreenProps) {
       setChecking(true);
       let dup = false;
       try {
-        const local = JSON.parse(localStorage.getItem('pbr-board-v1') || '[]') as { name?: string }[];
+        const local = JSON.parse(localStorage.getItem(BOARD_KEY) || '[]') as { name?: string }[];
         dup = Array.isArray(local) && local.some(x => x && x.name === trimmed);
       } catch {
         // 로컬 기록이 없으면 넘어간다
       }
-      if (!dup) dup = await nameExistsOnline(trimmed);
+      if (!dup) dup = await nameExistsOnline(trimmed, ROOM);
       setChecking(false);
       if (dup) {
         setWarnedName(trimmed);
@@ -62,6 +63,7 @@ export function RegisterScreen({ onRegister }: RegisterScreenProps) {
       <img className="screen-art register-art" src={SCENE_IMAGES.hq} alt="" draggable={false} />
       <div className="register-wrap">
         <h1 className="logo register-logo">플래닛 가디언즈 수련생 등록</h1>
+        {ROOM && <div className="room-pill mb-3">🏫 {ROOM} 반으로 입단해요</div>}
 
         <form
           onSubmit={handleSubmit}
