@@ -478,7 +478,18 @@ export default function App() {
       triggerToast(`환영합니다, ${u.displayName || u.email} 선생님!`);
     } catch (e) {
       console.error('Google sign in error:', e);
-      triggerToast('구글 로그인에 실패했습니다.');
+      const code = (e as { code?: string })?.code || '';
+      const why =
+        code === 'auth/unauthorized-domain'
+          ? 'Firebase에 이 사이트 주소가 승인되지 않았어요. (Authentication → 설정 → 승인된 도메인)'
+          : code === 'auth/operation-not-allowed'
+            ? 'Firebase에서 Google 로그인이 꺼져 있어요. (Authentication → 로그인 방법)'
+            : code === 'auth/popup-blocked'
+              ? '브라우저가 로그인 팝업을 막았어요. 팝업을 허용해 주세요.'
+              : code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request'
+                ? '로그인 창이 닫혔어요.'
+                : code || '알 수 없는 오류';
+      triggerToast(`구글 로그인에 실패했습니다: ${why}`);
     }
   };
 

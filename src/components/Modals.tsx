@@ -411,12 +411,12 @@ export function LeaderboardModal({
                       </td>
                       <td className="py-2 px-2">
                         <div className="flex items-center gap-2">
-                          <img src={AVATAR_FACES[(x.avatar || 'a') as AvatarType] || AVATAR_FACES.a} alt="" className="w-full h-full object-cover" draggable={false} />
-                          <div>
+                          <img src={AVATAR_FACES[(x.avatar || 'a') as AvatarType] || AVATAR_FACES.a} alt="" className="lb-face" draggable={false} />
+                          <div className="min-w-0">
                             <span className="font-bold text-amber-950 text-sm">
                               {x.name}
                             </span>{' '}
-                            <span className="text-[11px] bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded border border-amber-300">
+                            <span className="text-[11px] bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded border border-amber-300 whitespace-nowrap">
                               {x.code}
                             </span>
                             {isMe && (

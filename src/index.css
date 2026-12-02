@@ -4721,3 +4721,4 @@ h1, h2, h3, h4 {
   animation:strikeShot .7s calc(.45s + var(--i) * .08s) cubic-bezier(.6,0,.9,.5) both}
 @keyframes strikeShot{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(-50%,170%) scale(2.6);opacity:.9}}
 .phase-strike{animation:hardShake .9s .9s ease-out}
+.lb-face{width:40px;height:40px;flex-shrink:0;border-radius:50%;object-fit:cover;border:2px solid #5a3424;background:#cfe8ff}
