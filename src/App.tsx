@@ -89,6 +89,7 @@ export default function App() {
           scores: parsed.scores || {},
           pledge: parsed.pledge || [],
           sound: parsed.sound ?? true,
+          music: parsed.music ?? true,
           cur: 0,
           mist: 0,
           pts: 0,
@@ -117,6 +118,7 @@ export default function App() {
       scores: {},
       pledge: [],
       sound: true,
+      music: true,
       cur: 0,
       mist: 0,
       pts: 0,
@@ -244,6 +246,7 @@ export default function App() {
         scores: game.scores,
         pledge: game.pledge,
         sound: game.sound,
+        music: game.music !== false,
         towerOn: game.towerOn,
         campaign: game.campaign,
         poster: game.poster,
@@ -1019,7 +1022,7 @@ export default function App() {
   const hudSkills = game.gear.filter(id => SKILLS[id] && SKILLS[id].kind !== 'item');
   // 배경음악: 처음 화면·등록 화면에서는 모험 테마, 엔딩 화면에서는 엔딩 테마
   const musicTrack: 'title' | 'ending' | null =
-    !game.sound
+    !game.sound || game.music === false
       ? null
       : viewScreen === 'title' || viewScreen === 'register'
         ? 'title'
@@ -1067,6 +1070,23 @@ export default function App() {
       ))}
 
       {/* Screen Views */}
+      {(viewScreen === 'title' || viewScreen === 'register') && (
+        <button
+          type="button"
+          className={`music-float ${game.music === false || !game.sound ? 'off' : ''}`}
+          onClick={() => {
+            if (!game.sound) {
+              setGame(g => ({ ...g, sound: true, music: true }));
+              setSoundEnabled(true);
+            } else {
+              setGame(g => ({ ...g, music: g.music === false }));
+            }
+          }}
+          aria-label={game.music === false || !game.sound ? '배경음악 켜기' : '배경음악 끄기'}
+        >
+          🎵 {game.music === false || !game.sound ? '음악 켜기' : '음악 끄기'}
+        </button>
+      )}
       {viewScreen === 'title' && (
         <TitleScreen
           hasSave={!!game.name}
@@ -1244,6 +1264,15 @@ export default function App() {
             }}
           >
             {game.sound ? '🔊' : '🔇'}
+          </button>
+          <button
+            className={`tbtn music-btn ${game.music === false ? 'off' : ''}`}
+            type="button"
+            aria-label={game.music === false ? '배경음악 켜기' : '배경음악 끄기'}
+            title={game.music === false ? '배경음악 켜기' : '배경음악 끄기'}
+            onClick={() => setGame(g => ({ ...g, music: g.music === false }))}
+          >
+            🎵
           </button>
         </div>
       </header>

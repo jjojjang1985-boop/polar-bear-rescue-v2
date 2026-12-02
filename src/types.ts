@@ -54,6 +54,8 @@ export interface GameState {
   scores: Record<number, number>;
   pledge: string[];
   sound: boolean;
+  /** 배경음악 켜기 (효과음과 따로) */
+  music?: boolean;
   cur: number;
   mist: number;
   /** 이번 작전에서 비상 얼음을 받은 횟수 */

@@ -4777,3 +4777,10 @@ h1, h2, h3, h4 {
   80%{left:calc(82% - var(--pw) / 2);bottom:52%}
   92%{left:calc(92% - var(--pw) / 2);bottom:30%}
   100%{left:calc(97% - var(--pw) / 2);bottom:24%}}
+
+/* 배경음악 켜기/끄기 */
+.music-float{position:fixed;top:12px;right:12px;z-index:80;font-family:var(--font-display);font-size:15px;color:#5a3424;background:#fffaf0;
+  border:3px solid #5a3424;border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 #5a3424;cursor:pointer}
+.music-float.off{background:#e8e1d6;color:#8a7a6a}
+.music-btn.off{opacity:.45;position:relative}
+.music-btn.off::after{content:'';position:absolute;left:22%;right:22%;top:50%;height:3px;background:#b23a3a;transform:rotate(-35deg);border-radius:2px}
