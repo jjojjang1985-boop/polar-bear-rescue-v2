@@ -32,7 +32,7 @@ export function RegisterScreen({ onRegister }: RegisterScreenProps) {
     if (checking) return;
     const trimmed = name.trim();
     if (!trimmed) {
-      setErrorMsg('이름을 꼭 입력해 주세요!');
+      setErrorMsg('번호나 별명을 꼭 입력해 주세요!');
       sfx.no();
       return;
     }
@@ -71,13 +71,17 @@ export function RegisterScreen({ onRegister }: RegisterScreenProps) {
         >
           {/* Name input */}
           <label htmlFor="nmIn" className="font-display text-lg text-amber-950 block mb-1">
-            이름
+            별명
           </label>
+          <p id="nmHelp" className="name-privacy">
+            🔒 명예의 전당에 공개돼요. <b>실명 대신 번호나 별명</b>을 쓰세요. (예: 12번, 얼음곰)
+          </p>
           <input
             id="nmIn"
             type="text"
             maxLength={8}
-            placeholder="이름을 입력하세요 (최대 8자)"
+            placeholder="번호나 별명 (최대 8자)"
+            aria-describedby="nmHelp"
             value={name}
             onChange={e => {
               setName(e.target.value);
