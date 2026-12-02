@@ -65,6 +65,11 @@ export const AVATAR_FACES: Record<AvatarType, string> = {
   d: img('face-glasses')
 };
 
+/** 포리와 엄마 사이에 이어지는 얼음 다리 */
+export const ICE_BRIDGE_IMAGE = img('ice-bridge');
+/** 얼음 다리를 건너는 포리 (얼음 조각 없이) */
+export const PORI_WALK_IMAGE = img('pori-walk');
+
 /** 최종 결전에서 기술을 쓰기 전 힘을 모으는 모습 */
 export const CAST_IMAGES: Record<AvatarType, string> = {
   a: img('cast-a'),
@@ -102,7 +107,7 @@ export function getFaceImage(who: SpeakerId, avatar: AvatarType): string | null 
 
 /** 장면이 바뀔 때 깜박이지 않도록 배경 그림을 미리 받아 둔다. */
 export function preloadImages() {
-  [TITLE_IMAGE, MAP_IMAGE, SHADOW_IMAGE, ...Object.values(SCENE_IMAGES), ...Object.values(FACE_IMAGES), ...Object.values(AVATAR_FACES)].forEach(
+  [TITLE_IMAGE, MAP_IMAGE, SHADOW_IMAGE, ICE_BRIDGE_IMAGE, PORI_WALK_IMAGE, ...Object.values(SHOOT_IMAGES), ...Object.values(SCENE_IMAGES), ...Object.values(FACE_IMAGES), ...Object.values(AVATAR_FACES)].forEach(
     src => {
       const im = new Image();
       im.src = src;

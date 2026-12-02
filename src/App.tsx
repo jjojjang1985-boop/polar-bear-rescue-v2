@@ -14,7 +14,7 @@ import { sfx, cue, setSoundEnabled, isSoundEnabled, getAudioContext, startMusic,
 import confetti from 'canvas-confetti';
 import { SceneFx, type SceneFxName, type SceneFxState } from './components/SceneFx';
 import { BACKGROUNDS } from './svgs';
-import { SCENE_IMAGES, SHOOT_IMAGES, preloadImages } from './assets';
+import { ICE_BRIDGE_IMAGE, PORI_WALK_IMAGE, SCENE_IMAGES, SHOOT_IMAGES, preloadImages } from './assets';
 import { STAGES, StageStep } from './stagesData';
 
 // Screens & UI components
@@ -1136,24 +1136,26 @@ export default function App() {
         {actors && (
           <div className={`actors ${actors.boss ? 'boss-came' : ''} ${actors.bridge ? 'has-bridge' : ''}`}>
             {actors.bridge && (
-              <div className="ice-bridge" aria-hidden="true">
-                {Array.from({ length: 10 }, (_, i) => (
-                  <span
-                    key={i}
-                    className="ib-block"
-                    style={{
-                      ['--i' as any]: i,
-                      ['--lift' as any]: `${Math.sin(((i + 0.5) / 10) * Math.PI) * 1}`
-                    }}
+              <div className="ice-bridge2" aria-hidden="true">
+                <img className="ib2-img" src={ICE_BRIDGE_IMAGE} alt="" draggable={false} />
+                <div className="ib2-shine" style={{ WebkitMaskImage: `url(${ICE_BRIDGE_IMAGE})`, maskImage: `url(${ICE_BRIDGE_IMAGE})` }} />
+                <span className="ib2-head" />
+                {([[0.04,0.62],[0.1,0.548],[0.15,0.438],[0.2,0.32],[0.25,0.217],[0.3,0.13],[0.35,0.06],[0.42,0.02],[0.5,0.007],[0.58,0.02],[0.65,0.064],[0.7,0.12],[0.75,0.196],[0.8,0.3],[0.85,0.413],[0.9,0.523],[0.96,0.59]] as [number, number][]).map(([x, t], k) => (
+                  <i
+                    key={k}
+                    className="ib2-spark"
+                    style={{ left: `${x * 100}%`, top: `${t * 100}%`, animationDelay: `${0.25 + x * 1.9}s` }}
                   >
-                    <i className="ib-spark">✦</i>
-                  </span>
+                    ✦
+                  </i>
                 ))}
-                <div className="ib-shine" />
+                {actors.pori === 'cross' && (
+                  <img className="ib2-pori" src={PORI_WALK_IMAGE} alt="포리" draggable={false} />
+                )}
               </div>
             )}
             {actors.mom && <img className="actor-mom" src={SHOOT_IMAGES.mom} alt="엄마 곰" draggable={false} />}
-            {actors.pori !== 'none' && (
+            {actors.pori !== 'none' && actors.pori !== 'cross' && (
               <img className={`actor-pori ${actors.pori}`} src={SHOOT_IMAGES.pori} alt="포리" draggable={false} />
             )}
           </div>
